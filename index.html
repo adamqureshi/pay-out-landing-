@@ -62,7 +62,7 @@
               </select>
             </div>
 
-            <button type="submit" class="btn-primary">
+            <button type="button" id="preview-btn" class="btn-primary">
               Preview PAY-OUT checkout
             </button>
 
@@ -190,7 +190,7 @@
             <summary>Can I use PAY-OUT on any car listing?</summary>
             <p>
               The vision is “any VIN, any listing.” For the demo, you can try
-              PAY-OUT flows on example cars. As we launch, we’ll invite dealers
+              PAY-OUT flows on this example Bentley. As we launch, we’ll invite dealers
               to activate PAY-OUT on their inventory.
             </p>
           </details>
@@ -225,6 +225,249 @@
     </section>
   </main>
 
+  <!-- CHECKOUT OVERLAY -->
+  <section class="checkout-overlay" aria-hidden="true">
+    <div class="checkout-panel">
+      <header class="checkout-header">
+        <button class="icon-button" data-close-overlay aria-label="Close checkout">
+          ×
+        </button>
+        <h2>Start your purchase</h2>
+      </header>
+
+      <div class="checkout-car-summary">
+        <div class="car-thumb"></div>
+        <div class="car-meta">
+          <p class="car-title">2022 Bentley Continental GT Speed AWD</p>
+          <p class="car-price">$203,995</p>
+          <p class="car-dealer">Land Rover Brooklyn • Demo</p>
+        </div>
+      </div>
+
+      <div class="checkout-intro">
+        <h3>Start your purchase online. Buy with confidence.</h3>
+        <p>
+          Value your trade-in, choose your financing &amp; add-ons, then schedule
+          an appointment. This is a demo of how PAY-OUT checkout could work.
+        </p>
+      </div>
+
+      <div class="checkout-steps" id="checkout-steps">
+        <!-- STEP 1 -->
+        <div class="checkout-step active" data-step="location">
+          <button class="step-header" type="button">
+            <span class="step-status"></span>
+            <span class="step-label">Enter your location</span>
+            <span class="step-chevron">›</span>
+          </button>
+          <div class="step-content">
+            <label class="field-label" for="zip">Zip code</label>
+            <div class="field-row inline">
+              <input id="zip" class="field-control" placeholder="11772" />
+            </div>
+            <button class="btn-primary step-continue" data-next-step="tradein">
+              Continue
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="checkout-step" data-step="tradein">
+          <button class="step-header" type="button">
+            <span class="step-status"></span>
+            <span class="step-label">Get a trade-in value</span>
+            <span class="step-chevron">›</span>
+          </button>
+          <div class="step-content">
+            <p class="step-help">
+              Have a car to trade? Enter a few details so PAY-OUT can send an
+              estimated trade-in value to the dealer.
+            </p>
+            <label class="field-label" for="trade-year">Trade-in year</label>
+            <input id="trade-year" class="field-control" placeholder="2019" />
+            <label class="field-label" for="trade-make">Make</label>
+            <input id="trade-make" class="field-control" placeholder="Tesla" />
+            <label class="field-label" for="trade-model">Model</label>
+            <input id="trade-model" class="field-control" placeholder="Model 3" />
+            <button class="btn-primary step-continue" data-next-step="contact">
+              Save &amp; continue
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="checkout-step" data-step="contact">
+          <button class="step-header" type="button">
+            <span class="step-status"></span>
+            <span class="step-label">Add your contact info</span>
+            <span class="step-chevron">›</span>
+          </button>
+          <div class="step-content">
+            <p class="step-help">
+              We’ll share this with the dealer plus any lender that reviews your
+              application.
+            </p>
+            <div class="field-row two-col">
+              <div>
+                <label class="field-label" for="first-name">First name</label>
+                <input id="first-name" class="field-control" />
+              </div>
+              <div>
+                <label class="field-label" for="last-name">Last name</label>
+                <input id="last-name" class="field-control" />
+              </div>
+            </div>
+            <label class="field-label" for="phone">Phone number</label>
+            <input id="phone" class="field-control" placeholder="(555) 555-1212" />
+            <label class="field-label" for="email">Email</label>
+            <input id="email" class="field-control" placeholder="you@example.com" />
+            <button class="btn-primary step-continue" data-next-step="payment">
+              Continue
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="checkout-step" data-step="payment">
+          <button class="step-header" type="button">
+            <span class="step-status"></span>
+            <span class="step-label">Choose how you'll pay</span>
+            <span class="step-chevron">›</span>
+          </button>
+          <div class="step-content">
+            <div class="tab-toggle">
+              <button class="tab active" data-tab="finance" type="button">
+                Finance
+              </button>
+              <button class="tab" data-tab="cash" type="button">
+                Cash
+              </button>
+            </div>
+
+            <div class="tab-panel active" data-panel="finance">
+              <label class="field-label" for="down">Down payment</label>
+              <input id="down" class="field-control" placeholder="$20,000" />
+
+              <p class="field-hint">
+                We recommend at least 10% down on this vehicle.
+              </p>
+
+              <p class="field-label muted">Credit score range</p>
+              <div class="chip-row" id="credit-chips">
+                <button type="button" class="chip">Rebuilding &lt;640</button>
+                <button type="button" class="chip">Fair 641–699</button>
+                <button type="button" class="chip chip-selected">
+                  Good 700–749
+                </button>
+                <button type="button" class="chip">Excellent 750–850</button>
+              </div>
+
+              <p class="field-label muted">Loan term</p>
+              <div class="chip-row" id="term-chips">
+                <button type="button" class="chip">48 mo</button>
+                <button type="button" class="chip chip-selected">60 mo</button>
+                <button type="button" class="chip">72 mo</button>
+              </div>
+
+              <div class="estimate-box">
+                <p class="estimate-label">Estimated payment</p>
+                <p class="estimate-value">$4,523 /mo</p>
+                <p class="estimate-note">
+                  Demo estimate only. Actual terms would come from a lender.
+                </p>
+              </div>
+            </div>
+
+            <div class="tab-panel" data-panel="cash">
+              <div class="estimate-box">
+                <p class="estimate-label">Total out-the-door (demo)</p>
+                <p class="estimate-value">$222,667.56</p>
+                <ul class="estimate-breakdown">
+                  <li>Vehicle price: $203,995</li>
+                  <li>Dealer fees &amp; doc fee (est.): $320</li>
+                  <li>Title, tax &amp; license (est.): $18,352.56</li>
+                </ul>
+                <p class="estimate-note">
+                  Numbers shown here are for illustration only.
+                </p>
+              </div>
+            </div>
+
+            <button class="btn-primary step-continue" data-next-step="protection">
+              Continue
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 5 -->
+        <div class="checkout-step" data-step="protection">
+          <button class="step-header" type="button">
+            <span class="step-status"></span>
+            <span class="step-label">Add service &amp; protection plans</span>
+            <span class="step-chevron">›</span>
+          </button>
+          <div class="step-content">
+            <p class="step-help">
+              In a live checkout, this is where PAY-OUT would show optional
+              coverage such as extended warranty, wheel &amp; tire, and GAP.
+            </p>
+            <button class="btn-secondary step-continue" data-next-step="appointment">
+              Looks good – continue
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 6 -->
+        <div class="checkout-step" data-step="appointment">
+          <button class="step-header" type="button">
+            <span class="step-status"></span>
+            <span class="step-label">Schedule appointment</span>
+            <span class="step-chevron">›</span>
+          </button>
+          <div class="step-content">
+            <p class="step-help">
+              Pick a date and time to see the Bentley in person.
+            </p>
+            <label class="field-label" for="appt-date">Preferred date</label>
+            <input id="appt-date" type="date" class="field-control" />
+
+            <label class="field-label" for="appt-time">Preferred time</label>
+            <input id="appt-time" type="time" class="field-control" />
+
+            <button class="btn-primary step-continue" data-next-step="review">
+              Continue
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 7 -->
+        <div class="checkout-step" data-step="review">
+          <button class="step-header" type="button">
+            <span class="step-status"></span>
+            <span class="step-label">Review &amp; send</span>
+            <span class="step-chevron">›</span>
+          </button>
+          <div class="step-content">
+            <p class="step-help">
+              In production, this screen would show a full summary of the deal
+              and send everything to the dealer and lender through PAY-OUT.
+            </p>
+            <button class="btn-primary step-continue" data-next-step="done">
+              Send demo request
+            </button>
+            <p class="tiny-note center">
+              For this demo, tapping “Send demo request” just marks the flow as complete.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <button class="ghost-close" data-close-overlay>
+        Close demo
+      </button>
+    </div>
+  </section>
+
   <footer class="site-footer">
     <div class="container footer-inner">
       <p class="footer-brand">PAY-OUT</p>
@@ -233,5 +476,7 @@
       </p>
     </div>
   </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>

@@ -103,6 +103,21 @@ body {
   gap: 4px;
 }
 
+.field-row.inline {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.field-row.two-col {
+  flex-direction: row;
+  gap: 8px;
+}
+
+.field-row.two-col > div {
+  flex: 1;
+}
+
 .field-label {
   font-size: 0.8rem;
   letter-spacing: 0.08em;
@@ -114,7 +129,7 @@ body {
   border-radius: 999px;
   border: 1px solid #d4d4d4;
   padding: 0 16px;
-  height: 52px;
+  height: 48px;
   font-size: 0.98rem;
   background: #fafafa;
   -webkit-appearance: none;
@@ -131,7 +146,7 @@ body {
   margin-top: 4px;
   border: none;
   border-radius: 999px;
-  height: 56px;
+  height: 52px;
   font-size: 1rem;
   font-weight: 600;
   background: #111;
@@ -146,10 +161,32 @@ body {
   filter: brightness(0.9);
 }
 
+.btn-secondary {
+  margin-top: 4px;
+  border-radius: 999px;
+  height: 52px;
+  font-size: 0.96rem;
+  font-weight: 500;
+  background: #f0f0f0;
+  border: 1px solid #d4d4d4;
+  color: #111;
+  cursor: pointer;
+  width: 100%;
+  touch-action: manipulation;
+}
+
+.btn-secondary:active {
+  transform: translateY(1px);
+}
+
 .tiny-note {
   font-size: 0.75rem;
   color: #777;
   text-align: center;
+}
+
+.tiny-note.center {
+  margin-top: 8px;
 }
 
 /* Hero visual – simple grayscale “car” */
@@ -362,6 +399,291 @@ body {
   color: #777;
 }
 
+/* CHECKOUT OVERLAY */
+
+.checkout-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 8px;
+  z-index: 40;
+}
+
+.checkout-overlay.open {
+  display: flex;
+}
+
+.checkout-panel {
+  width: 100%;
+  max-width: 520px;
+  max-height: 100%;
+  background: #ffffff;
+  border-radius: 18px 18px 0 0;
+  padding: 16px 16px 20px;
+  overflow-y: auto;
+}
+
+.checkout-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.checkout-header h2 {
+  font-size: 1rem;
+}
+
+.icon-button {
+  position: absolute;
+  left: 0;
+  border: none;
+  background: transparent;
+  font-size: 1.4rem;
+  line-height: 1;
+  padding: 6px 6px;
+  cursor: pointer;
+}
+
+.checkout-car-summary {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 14px;
+  background: #f7f7f7;
+  margin-bottom: 12px;
+}
+
+.car-thumb {
+  width: 84px;
+  height: 56px;
+  border-radius: 10px;
+  background-image: url("2022_bentley_continental_gt-pic-1272850014128783666-1024x768.jpeg");
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+}
+
+.car-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.car-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.car-price {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.car-dealer {
+  font-size: 0.8rem;
+  color: #555;
+}
+
+.checkout-intro h3 {
+  font-size: 0.98rem;
+  margin: 10px 0 4px;
+}
+
+.checkout-intro p {
+  font-size: 0.86rem;
+  color: #555;
+}
+
+.checkout-steps {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.checkout-step {
+  border-radius: 14px;
+  border: 1px solid #e1e1e1;
+  overflow: hidden;
+  background: #fafafa;
+}
+
+.checkout-step.completed {
+  border-color: #b5b5b5;
+}
+
+.step-header {
+  width: 100%;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  cursor: pointer;
+}
+
+.step-status {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  border: 2px solid #bdbdbd;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+.checkout-step.completed .step-status {
+  background: #111;
+  border-color: #111;
+}
+
+.step-label {
+  flex: 1;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.step-chevron {
+  font-size: 1.1rem;
+  margin-left: 8px;
+}
+
+.step-content {
+  border-top: 1px solid #e1e1e1;
+  padding: 12px 14px 14px;
+  display: none;
+  background: #ffffff;
+}
+
+.checkout-step.active .step-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.step-help {
+  font-size: 0.86rem;
+  color: #555;
+}
+
+.field-hint {
+  font-size: 0.78rem;
+  color: #666;
+  margin-top: 4px;
+}
+
+.field-label.muted {
+  color: #999;
+  letter-spacing: 0.04em;
+}
+
+/* Tabs + chips */
+
+.tab-toggle {
+  display: inline-flex;
+  border-radius: 999px;
+  border: 1px solid #d6d6d6;
+  padding: 3px;
+  margin-bottom: 10px;
+}
+
+.tab {
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  padding: 8px 16px;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: #111;
+  color: #fff;
+}
+
+.tab-panel {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tab-panel.active {
+  display: flex;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.chip {
+  border-radius: 999px;
+  border: 1px solid #d4d4d4;
+  padding: 6px 10px;
+  font-size: 0.78rem;
+  background: #f7f7f7;
+  cursor: pointer;
+}
+
+.chip-selected {
+  background: #111;
+  color: #fff;
+  border-color: #111;
+}
+
+.estimate-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f7f7f7;
+  border: 1px solid #e0e0e0;
+}
+
+.estimate-label {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.estimate-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.estimate-note {
+  font-size: 0.78rem;
+  color: #777;
+  margin-top: 4px;
+}
+
+.estimate-breakdown {
+  margin-top: 6px;
+  padding-left: 16px;
+  font-size: 0.8rem;
+  color: #555;
+}
+
+/* Ghost close */
+
+.ghost-close {
+  margin-top: 12px;
+  width: 100%;
+  text-align: center;
+  background: transparent;
+  border: none;
+  font-size: 0.86rem;
+  text-decoration: underline;
+  color: #555;
+  cursor: pointer;
+}
+
 /* Larger screens */
 
 @media (min-width: 768px) {
@@ -395,5 +717,13 @@ body {
     flex: 1;
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .checkout-overlay {
+    align-items: center;
+  }
+
+  .checkout-panel {
+    border-radius: 18px;
   }
 }
